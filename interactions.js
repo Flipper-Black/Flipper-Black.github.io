@@ -4,7 +4,6 @@ const motionButton = document.querySelector('.motion-toggle');
 const heroTools = document.querySelector('.hero-tools');
 const lattice = document.querySelector('.lattice');
 const visual = document.querySelector('.hero-visual');
-const fallback = document.querySelector('#ascii-fallback');
 let gradient;
 let userPaused = false;
 
@@ -38,78 +37,21 @@ motionButton.addEventListener('click', () => {
 reducedMotion.addEventListener('change', applyMotion);
 applyMotion();
 
-function drawFallback() {
-  const context = fallback.getContext('2d');
-  if (!context) return;
-  const { clientWidth: width, clientHeight: height } = visual;
-  if (!width || !height) return;
-  const dpr = Math.min(devicePixelRatio, 2);
-  fallback.width = Math.round(width * dpr);
-  fallback.height = Math.round(height * dpr);
-  context.scale(dpr, dpr);
-  context.font = '10px IBM Plex Mono, monospace';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const radius = Math.min(width, height) * .278;
-  const glyphs = '.+-:=x012#';
-  for (let y = 6; y < height; y += 12) {
-    for (let x = 4; x < width; x += 8) {
-      const dx = x - centerX;
-      const dy = y - centerY;
-      const noise = Math.sin(x * 13.72 + y * 75.21) * 43758.55;
-      const seed = noise - Math.floor(noise);
-      const angle = Math.atan2(dy, dx);
-      const band = Math.hypot(dx, dy) - radius + Math.sin(angle * 9) * 3;
-      if (band < -5) continue;
-      const strength = Math.exp(-Math.abs(band) / (20 + 20 * (1 + Math.cos(angle - 1.65))));
-      if (strength < .065 || seed > strength + .28) continue;
-      const blue = strength > .62 ? '150,191,255' : '76,130,245';
-      context.fillStyle = `rgba(${blue},${Math.min(1, strength * 1.15)})`;
-      context.fillText(glyphs[Math.floor(seed * glyphs.length)], x, y);
-    }
-  }
-}
-
-drawFallback();
-const fallbackObserver = new ResizeObserver(drawFallback);
-fallbackObserver.observe(visual);
-
 function useFallback() {
   gradient = undefined;
-  lattice.hidden = true;
   heroTools.hidden = true;
   delete visual.dataset.render;
-  fallbackObserver.observe(visual);
-  drawFallback();
 }
 
 heroTools.hidden = false;
 lattice.hidden = false;
-import('./assets/gradient-ascii.js?v=20261203').then(({ mountGradientASCII }) => {
+visual.dataset.render = 'loading';
+// The React Bits Atmosphere demo uses the component defaults.
+import('./assets/gradient-ascii.js?v=20261203b').then(({ mountGradientASCII }) => {
   gradient = mountGradientASCII(visual, document.querySelector('#gradient-ascii'), {
-    colors: ['#284792', '#376bde', '#6fa4ff', '#d2e7ff'],
-    shape: 'eclipse',
-    scale: 1.21,
-    cellSize: 13,
-    density: .87,
-    characters: '.:+-x0128#',
-    glyphOpacity: 1,
-    gradientOpacity: .48,
-    glow: .23,
-    flicker: .13,
-    speed: .51,
-    softness: .6,
-    flow: .44,
-    grain: .04,
-    intro: false,
-    dpr: 1.35,
-    fontFamily: 'monospace',
     onReady() {
       visual.dataset.render = 'webgl';
       lattice.hidden = true;
-      fallbackObserver.unobserve(visual);
     },
     onFallback: useFallback
   });
@@ -117,59 +59,59 @@ import('./assets/gradient-ascii.js?v=20261203').then(({ mountGradientASCII }) =>
   else useFallback();
 }).catch(useFallback);
 
-const rail = document.querySelector('.line-sidebar');
-const branch = document.querySelector('.branch-toggle');
-const projectLinks = document.querySelector('#project-links');
-const mobileBranch = document.querySelector('.mobile-branch');
-const mobileLinks = projectLinks.cloneNode(true);
-mobileLinks.removeAttribute('id');
-mobileBranch.append(mobileLinks);
-mobileBranch.hidden = false;
-const navLinks = [...document.querySelectorAll('.top-nav a, .line-sidebar a')];
+const menu = document.querySelector('.site-menu');
+const menuButton = menu.querySelector('summary');
+const rail = menu.querySelector('.menu-panel');
+const navLinks = [...rail.querySelectorAll('a[href^="#"]')];
 
-branch.hidden = false;
-branch.addEventListener('click', () => {
-  projectLinks.hidden = !projectLinks.hidden;
-  branch.setAttribute('aria-expanded', String(!projectLinks.hidden));
-});
 rail.addEventListener('pointermove', event => {
   if (event.pointerType === 'touch' || !motionEnabled()) return;
-  for (const link of rail.querySelectorAll('a')) {
-    if (link.offsetHeight === 0) continue;
+  for (const link of navLinks) {
     const rect = link.getBoundingClientRect();
     const distance = Math.abs(event.clientY - rect.top - rect.height / 2);
     link.style.setProperty('--line-nudge', `${Math.max(0, 5 - distance * .1)}px`);
   }
 });
 rail.addEventListener('pointerleave', () => {
-  for (const link of rail.querySelectorAll('a')) link.style.removeProperty('--line-nudge');
+  for (const link of navLinks) link.style.removeProperty('--line-nudge');
 });
 
 function revealProject(hash) {
   const target = document.getElementById(hash.slice(1));
   if (target?.classList.contains('project')) target.querySelector('details').open = true;
+  return target;
 }
 
-for (const link of projectLinks.querySelectorAll('a')) {
-  link.addEventListener('click', () => revealProject(link.hash));
-}
-for (const link of mobileLinks.querySelectorAll('a')) {
-  link.addEventListener('click', () => {
-    revealProject(link.hash);
-    mobileBranch.open = false;
-    document.getElementById(link.hash.slice(1)).querySelector('summary').focus({ preventScroll: true });
+for (const link of navLinks) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = revealProject(link.hash);
+    if (!target) return;
+    event.preventDefault();
+    menu.open = false;
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    const focusTarget = target.querySelector('summary, h1, h2');
+    if (focusTarget) {
+      if (focusTarget.matches('h1, h2')) focusTarget.tabIndex = -1;
+      focusTarget.focus({ preventScroll: true });
+    }
+    target.scrollIntoView();
+    queueNavigation();
   });
 }
 document.addEventListener('click', event => {
-  if (mobileBranch.open && !mobileBranch.contains(event.target)) mobileBranch.open = false;
+  if (menu.open && !menu.contains(event.target)) menu.open = false;
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mobileBranch.open) {
-    mobileBranch.open = false;
-    mobileBranch.querySelector('summary').focus();
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menuButton.focus();
   }
 });
-addEventListener('hashchange', () => revealProject(location.hash));
+addEventListener('hashchange', () => {
+  menu.open = false;
+  revealProject(location.hash);
+});
 revealProject(location.hash);
 
 const sections = ['welcome', 'projects', 'about', 'contact'].map(id => document.getElementById(id));
@@ -186,8 +128,7 @@ function updateNavigation() {
   const activeProject = project?.classList?.contains('project') && project.querySelector('details').open
     ? project.id : '';
   for (const link of navLinks) {
-    const current = link.hash === `#${section.id}`
-      ? (!activeProject || !rail.contains(link)) : Boolean(activeProject && link.hash === `#${activeProject}`);
+    const current = link.hash === `#${activeProject || section.id}`;
     if (current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
