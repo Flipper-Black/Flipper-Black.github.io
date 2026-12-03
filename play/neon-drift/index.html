@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080c16">
+  <meta name="description" content="Play Neon Drift Endless with the Sovereign ship. Pick a difficulty and fly through the gates.">
+  <title>Neon Drift · Flipper-Black</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./game.css?v=1">
+  <script type="module" src="./game.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar"><a href="../../#play">Back to portfolio</a><span>Flipper-Black</span></header>
+  <main class="game" id="game">
+    <canvas id="field" aria-label="Neon Drift flight field" tabindex="-1"></canvas>
+    <div class="game-hud" id="hud" hidden>
+      <div class="hud-top">
+        <strong id="active-difficulty"></strong>
+        <span><b id="distance">0 m</b><small id="coins">0 coins</small></span>
+        <button type="button" class="secondary" id="pause">Pause</button>
+      </div>
+      <div class="shield-row">
+        <meter id="shield-meter" min="0" max="5" value="5" aria-label="Shields remaining"></meter>
+        <span id="shield-text"></span>
+      </div>
+      <div class="run-controls">
+        <span class="desktop-hint">Move the mouse to steer</span>
+        <button type="button" class="secondary" id="chrono">Slow time <kbd>E</kbd></button>
+      </div>
+      <div id="thumb-pad" aria-label="Touch steering pad" role="group"><span>Drag to steer</span><i aria-hidden="true"></i></div>
+    </div>
+
+    <section class="overlay" id="menu" aria-labelledby="game-title">
+      <div class="panel">
+        <h1 id="game-title" tabindex="-1">Neon <span>Drift</span></h1>
+        <p>Endless run · Sovereign</p>
+        <fieldset id="difficulties" hidden>
+          <legend>Choose a difficulty</legend>
+          <button type="button" data-level="easy">Easy</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="hard">Hard</button>
+          <button type="button" data-level="impossible">Impossible</button>
+        </fieldset>
+        <noscript><p>Enable JavaScript to play Neon Drift.</p></noscript>
+        <p class="controls"><span>Move the mouse to steer. Arrow keys also work.</span><span>Drag the thumb pad on touch.</span></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="paused" aria-labelledby="pause-title" hidden>
+      <div class="panel">
+        <h2 id="pause-title" tabindex="-1">Paused</h2>
+        <div class="panel-actions">
+          <button type="button" id="resume">Resume</button>
+          <button type="button" class="secondary" data-menu>Change difficulty</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay" id="results" aria-labelledby="results-title" hidden>
+      <div class="panel">
+        <h2 id="results-title" tabindex="-1">Signal lost</h2>
+        <p id="run-result"></p>
+        <div class="panel-actions">
+          <button type="button" id="retry">Run again</button>
+          <button type="button" class="secondary" data-menu>Change difficulty</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

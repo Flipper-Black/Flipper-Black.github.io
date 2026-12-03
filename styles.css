@@ -437,3 +437,58 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-mo
 html[data-motion="paused"] .hero-visual { transform: none; }
 html[data-motion="paused"] .pixel-progress { --fold: 1; opacity: var(--page-scrolled, 0); }
 html[data-motion="paused"] .gesture-hint { display: none; }
+
+.event-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.65rem 2.5rem;
+  padding: clamp(1.25rem, 3.8vw, 2.5rem);
+  border: 1px solid #2a4267;
+  border-radius: 12px;
+  background: #101a2d;
+}
+.event-panel:hover {
+  background: radial-gradient(22rem circle at var(--spot-x, 50%) var(--spot-y, 0%), #203a66, #101a2d 82%);
+}
+.event-copy h2, .arcade h2 {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.event-copy p { margin: .55rem 0 .7rem; color: var(--muted); line-height: 1.5; }
+.event-copy a { color: var(--bright); }
+.event-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.clock-unit {
+  min-width: 4.65rem;
+  text-align: center;
+  padding: .62rem .4rem;
+  border: 1px solid #334d78;
+  border-radius: 7px;
+  background: #0c1527;
+}
+.clock-number { display: inline-flex; overflow: hidden; color: var(--text); font: clamp(1.65rem, 3.5vw, 2.45rem)/1.05 var(--mono); }
+.clock-digit { display: block; min-width: .6em; animation: clock-roll .24s var(--ease) both; }
+@keyframes clock-roll {
+  from { transform: translateY(75%); opacity: .25; }
+}
+.clock-label { display: block; margin-top: .25rem; color: var(--muted); font-size: .82rem; }
+.event-open { color: var(--bright); }
+.arcade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.6rem 0;
+  border-block: 1px solid var(--line);
+}
+.arcade h2 span { color: var(--blue); }
+.play-button { min-width: 6rem; justify-content: center; gap: .28rem; }
+html[data-motion="paused"] .event-panel:hover { background: #101a2d; }
+@media (max-width: 700px) {
+  .event-panel { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .event-clock { width: min(100%, 24rem); gap: .4rem; }
+  .clock-unit { min-width: 0; padding-inline: .15rem; }
+}

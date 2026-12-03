@@ -1,0 +1,132 @@
+@font-face {
+  font-family: Space Grotesk;
+  src: url('../../assets/space-grotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font-family: Space Grotesk, system-ui, sans-serif;
+  color: #eff5ff;
+  background: #080c16;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #d5e7ff; outline-offset: 3px; }
+body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem;
+  padding: .85rem max(1rem, (100% - 72rem) / 2);
+  background: #080c16;
+  border-bottom: 1px solid #22314a;
+  color: #a4b2cb;
+}
+.topbar a { color: #a6cbff; text-underline-offset: .25em; }
+.game {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 74rem);
+  min-height: min(31rem, 82dvh);
+  margin-inline: auto;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 23%, #394b64 0%, #17263a 30%, #080e1a 72%);
+}
+#field { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.game-hud { position: absolute; inset: 0; pointer-events: none; padding: clamp(.55rem, 2vw, 1.2rem); }
+.hud-top, .shield-row, .run-controls { display: flex; align-items: center; gap: .55rem; }
+.hud-top { justify-content: space-between; }
+.hud-top strong { flex: 1; }
+#distance { font-variant-numeric: tabular-nums; color: #d7e7ff; }
+.shield-row { justify-content: center; margin: .85rem auto 0; color: #d3e2f9; font-size: .92rem; }
+.shield-row meter { width: min(44vw, 15rem); height: .85rem; }
+.shield-row meter::-webkit-meter-optimum-value { background: #81b9ff; }
+.run-controls {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: .7rem;
+  justify-content: space-between;
+  color: #a4b2cb;
+  font-size: .88rem;
+}
+#thumb-pad {
+  display: none;
+  position: absolute;
+  bottom: .65rem;
+  left: 8%;
+  width: 84%;
+  min-height: 3rem;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  border: 1px solid #5d82b0;
+  border-radius: 8px;
+  background: #162842dc;
+  color: #d2e7fb;
+  font-size: .88rem;
+}
+#thumb-pad i { position: absolute; left: var(--thumb, 50%); top: 50%; width: 1.4rem; height: 1.4rem; translate: -50% -50%; border: 1px solid #97c5ff; border-radius: 50%; opacity: .4; pointer-events: none; }
+#thumb-pad.dragging i { background: #a6cbff; }
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: .9rem;
+  background: #080c18a6;
+}
+.panel {
+  width: min(100%, 28rem);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+  padding: clamp(1.05rem, 4vw, 2rem);
+  background: #111a2b;
+  border: 1px solid #34486e;
+  border-radius: 12px;
+}
+.panel h1, .panel h2 { margin: 0; line-height: .96; letter-spacing: -.04em; font-size: clamp(2.2rem, 8vw, 4.5rem); }
+.panel h1 span { color: #83b7ff; }
+.panel h2 { font-size: clamp(2rem, 6vw, 3.2rem); }
+.panel p { color: #a4b2cb; margin: .68rem 0 1rem; line-height: 1.45; }
+fieldset { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; padding: 0; border: 0; }
+legend { margin: 0 auto .65rem; }
+button {
+  background: #a6cbff;
+  color: #0c1930;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 650;
+  min-height: 2.7rem;
+  padding: .45rem .8rem;
+  pointer-events: auto;
+  cursor: pointer;
+}
+button:hover { background: #d1e4ff; }
+button.secondary { background: #14213a; color: #eff5ff; border-color: #42638f; }
+button.secondary:hover { background: #263d60; }
+button:disabled { opacity: .65; cursor: default; }
+.panel-actions { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; margin-top: 1rem; }
+.controls { font-size: .85rem; }
+.controls span + span { display: none; }
+@media (any-pointer: coarse) {
+  #thumb-pad { display: grid; }
+  .run-controls { justify-content: flex-end; bottom: 4.15rem; }
+  .desktop-hint, .controls span:first-child { display: none; }
+  .controls span + span { display: inline; }
+}
+@media (max-height: 430px) {
+  .game { min-height: calc(100dvh - 3.1rem); }
+  .topbar { padding-block: .55rem; }
+  .panel { padding-block: .65rem; }
+  .panel > .controls { margin-bottom: 0; }
+  #thumb-pad { min-height: 2.2rem; }
+  .run-controls { bottom: 3rem; }
+}
+#distance, #coins { display: block; text-align: right; }
+#coins { margin-top: .12rem; color: #a4b2cb; font-variant-numeric: tabular-nums; }
