@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-motion="active">
+<html lang="en" data-motion="paused">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,125 +12,181 @@
   <meta property="og:description" content="Projects at the intersection of software, engineering, and experimental physics.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#1c1c1e">
+  <meta name="theme-color" content="#080c16">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=about-20261113">
-  <script src="./interactions.js?v=terminal-20261113" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261203">
+  <script type="module" src="./interactions.js?v=20261203"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to terminal content</a>
-  <div class="wallpaper" aria-hidden="true"></div>
-  <div class="desktop">
-    <div class="desktop-label" aria-hidden="true"><span class="desktop-mark">⌘</span> A little code. A lot of curiosity.</div>
-    <div class="window" id="terminal-window">
-      <header class="titlebar">
-        <div class="window-controls" aria-label="Window controls">
-          <button class="traffic-light close" type="button" aria-label="Hide terminal" disabled><span aria-hidden="true">×</span></button>
-          <button class="traffic-light minimize" type="button" aria-label="Minimize terminal" disabled><span aria-hidden="true">−</span></button>
-          <button class="traffic-light maximize" type="button" aria-label="Expand terminal" aria-pressed="false" disabled><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="window-title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h5l1.5 1.5h6.5v7H1.5zM1.5 4.5V3h5l1.5 1.5h6.5V6"/></svg><span>visitor@portfolio — -zsh — 80×24</span></div>
-        <span class="titlebar-spacer" aria-hidden="true"></span>
-      </header>
-      <div class="toolbar">
-        <span class="session"><span class="status-dot" aria-hidden="true"></span>portfolio</span>
-        <nav aria-label="Portfolio sections"><a href="#about">~/about</a><a href="#projects">./projects</a><a href="#contact">./contact</a></nav>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="icon-mark" viewBox="0 0 16 16"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1z" fill="currentColor" stroke="none"/><path d="M9 9h6v6H9z" fill="currentColor" stroke="none" opacity=".42"/></symbol><symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></symbol><symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.6 8.6h3.2v11.2H4.6zM6.2 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zm4 4.6h3.1v1.5h.1c.4-.8 1.4-1.8 3.1-1.8 3.3 0 3.9 2.1 3.9 4.9v6.6h-3.3v-5.9c0-1.4 0-2.8-1.8-2.8-1.8 0-2 1.5-2 2.7v6h-3.2z"/></symbol><symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="icon-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5m0 3.5h.01"/></symbol><symbol id="icon-send" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Zm7.5 2.5L21 3"/></symbol><symbol id="icon-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m-1-8H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></symbol></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#welcome"><svg class="icon" aria-hidden="true"><use href="#icon-mark"/></svg> <span>Flipper-Black</span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <div class="nav-projects"><a href="#projects">Projects</a><details class="mobile-branch" hidden>
+          <summary aria-label="Project links"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+        </details></div>
+        <a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="source" href="https://github.com/Flipper-Black/Flipper-Black.github.io" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg> <span>View source</span></a>
+    </div>
+    <div class="pixel-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <div class="page">
+    <aside class="rail" aria-label="Portfolio navigation">
+      <div class="rail-sticky">
+        <nav class="line-sidebar" aria-label="On this page">
+          <ul>
+            <li><a href="#welcome" aria-current="location">Overview</a></li>
+            <li class="project-branch">
+              <div class="branch-heading"><a href="#projects">Projects</a><button type="button" class="branch-toggle" aria-label="Project links" aria-expanded="true" aria-controls="project-links" hidden><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button></div>
+              <ul id="project-links"><li><a href="#barcona">Barcona Systems</a></li><li><a href="#magnetic-carousel">GYPT — Magnetic Carousel</a></li><li><a href="#heronshield">HeronShield</a></li><li><a href="#zeroxwaste">ZeroXWaste</a></li></ul>
+            </li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
       </div>
-      <main class="terminal-body" id="main" tabindex="0" aria-label="Portfolio terminal">
-        <p class="session-note"># Personal portfolio · software, engineering &amp; experimental physics</p>
-        <section class="intro terminal-section" id="welcome" aria-labelledby="intro-title">
-          <p class="prompt"><span class="prompt-user">visitor@portfolio</span> <span class="prompt-path">~</span> <span class="prompt-symbol">%</span> <span class="command">cat README.md</span></p>
-          <div class="intro-output">
-            <p class="file-label">PHILIPP WIRTH <span>/ FLIPPER-BLACK</span></p>
-            <h1 id="intro-title">Hi, I’m Philipp<span class="accent">.</span></h1>
-            <p class="intro-lead">I turn ideas into working systems.</p>
-            <p class="intro-description">Building where code meets the physical world —<br class="desktop-break"> through computer vision, automation, and hands-on experiments.</p>
-            <div class="intro-links"><a href="https://github.com/Flipper-Black" rel="external noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/philipp-wirth-398b2a384/" rel="external noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><span class="link-comment">// always exploring</span></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="welcome" aria-labelledby="intro-title">
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="ascii-fallback"></canvas><canvas id="gradient-ascii"></canvas>
+        </div>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 id="intro-title">Hi, I’m<br>Philipp<span>.</span></h1>
+          <p class="intro-lead">I turn ideas into working systems.</p>
+          <p class="intro-description">Building where code meets the physical world — through computer vision, automation, and hands-on experiments.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore projects</a>
+            <a class="button secondary" href="#contact">Get in touch</a>
           </div>
-        </section>
-        <section class="terminal-section about-section" id="about" aria-labelledby="about-title">
-          <p class="prompt"><span class="prompt-user">visitor@portfolio</span> <span class="prompt-path">~</span> <span class="prompt-symbol">%</span> <span class="command">cat about.md</span></p>
-          <div class="section-heading"><h2 id="about-title">A little more about me</h2><span>the person behind the projects</span></div>
-          <div class="about-layout">
+        </div>
+        <div class="hero-tools" hidden>
+          <button type="button" class="motion-toggle" aria-pressed="false">
+            <span class="dial-ticks" aria-hidden="true"></span><span class="motion-caption">Motion</span>
+          </button>
+          <span class="lattice" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </section>
+
+      <div class="profile-strip" aria-label="Philipp Wirth’s profiles">
+        <a class="pixel-link" href="https://github.com/Flipper-Black" rel="external noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span><strong>GitHub</strong><small>Flipper-Black</small></span><i class="pixel-bars" aria-hidden="true"></i>
+    </a>
+        <a class="pixel-link" href="https://www.linkedin.com/in/philipp-wirth-398b2a384/" rel="external noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg><span><strong>LinkedIn</strong><small>Philipp Wirth</small></span><i class="pixel-bars" aria-hidden="true"></i>
+    </a>
+      </div>
+
+      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading"><h2 id="projects-title">Selected projects</h2><span>4 projects</span></div>
+        <div class="project-list">
+        <article class="project" id="barcona" aria-label="Barcona Systems">
+          <details class="project-info">
+            <summary>
+              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7v18m4-18v18m5-18v18m3-18v18m4-18v18m6-18v18M2 5V3h5m18 0h5v2M2 27v2h5m18 0h5v-2"/></svg>
+              <span class="project-copy"><span class="project-title">Barcona Systems</span><span class="project-description">Camera-based inventory and barcode recognition.</span></span>
+              <span class="project-category">computer vision</span>
+              <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <div class="info-output"><p>BARCONA AI turns warehouse camera images into barcode values, shelf assignments and status flags. It is designed for cameras on existing forklifts or an autonomous scanning robot, helping keep track of inventory during everyday operations.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Collaborative project</span><a class="project-website" href="https://barconasystems.de/" rel="external noreferrer">Visit website</a></div></div>
+          </details>
+        </article>
+        <article class="project" id="magnetic-carousel" aria-label="GYPT — Magnetic Carousel">
+          <details class="project-info">
+            <summary>
+              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 19a13 7 0 1 0 26 0 13 7 0 1 0-26 0Zm1 5c1 3 6 5 12 5s11-2 12-5m-8-13a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM9 19h2m4 0h2m4 0h2"/></svg>
+              <span class="project-copy"><span class="project-title">GYPT — Magnetic Carousel</span><span class="project-description">Investigating magnetic motion at Phaenovum.</span></span>
+              <span class="project-category">experimental physics</span>
+              <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <div class="info-output"><p>A GYPT research project at Phaenovum exploring a steel ball above a rotating disc of alternating magnets. The experiment investigates why the ball can travel with or against the disc’s rotation, and how changing the setup affects its motion.</p>
+                <a class="info-source" href="https://iypt.org/iypt-2027-problems/" rel="external noreferrer">Problem 16 · Official description</a><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Research in progress</span></div></div>
+          </details>
+        </article>
+        <article class="project" id="heronshield" aria-label="HeronShield">
+          <details class="project-info">
+            <summary>
+              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h5m-5 0v5m26-5h-5m5 0v5M3 24h5m-5 0v-5m26 5h-5m5 0v-5m-8-3a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-5-2v4m-2-2h4"/></svg>
+              <span class="project-copy"><span class="project-title">HeronShield</span><span class="project-description">Vision-guided water spray to help protect fish ponds.</span></span>
+              <span class="project-category">ai & automation</span>
+              <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <div class="info-output"><p>A camera monitors the pond while AI identifies approaching herons. When a heron is detected, the system activates a directed spray of water to deter it and help protect the fish.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Pond protection</span></div></div>
+          </details>
+        </article>
+        <article class="project" id="zeroxwaste" aria-label="ZeroXWaste">
+          <details class="project-info">
+            <summary>
+              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h9v9H4zm15 0h9v9h-9zM4 19h9v9H4zm15 0h9v9h-9z"/></svg>
+              <span class="project-copy"><span class="project-title">ZeroXWaste</span><span class="project-description">Camera-based waste sorting. Four bins. One rotating plate.</span></span>
+              <span class="project-category">robotics</span>
+              <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <div class="info-output"><p>A camera identifies waste placed on a sorting plate and assigns it to one of four categories: organic waste, lightweight packaging (Gelber Sack), residual waste or paper. The plate then turns towards the corresponding bin to guide the item into the right compartment.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Waste sorting</span></div></div>
+          </details>
+        </article>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <div class="section-heading"><h2 id="about-title">A little more about me</h2></div>
+        <div class="about-layout">
             <div class="about-story">
-              <div class="about-chapter"><h3><span aria-hidden="true"># </span>Why we started Barcona</h3>
+              <div class="about-chapter"><h3>Why we started Barcona</h3>
                 <p>I co-founded <a href="https://barconasystems.de/" rel="external noreferrer">Barcona Systems</a> with <a href="https://thegreatwave21.github.io/" rel="external noreferrer">Kenan</a> to turn our shared interest in software and engineering into something practical. Barcona brings computer vision and automation to warehouse inventory, connecting what a camera sees with information people can use.</p>
               </div>
-              <div class="about-chapter"><h3><span aria-hidden="true"># </span>What I enjoy about it</h3>
+              <div class="about-chapter"><h3>What I enjoy about it</h3>
                 <p>I like working where code has a visible effect in the real world. With Barcona, that means bringing software, cameras, and engineering together, testing ideas, and improving them until the pieces work as a system.</p>
                 <p>Building it with Kenan makes that process even more interesting: sharing ideas, solving problems together, and learning as we go. That mix of curiosity, collaboration, and hands-on work is what draws me to projects like this.</p>
               </div>
             </div>
             <aside class="about-links" aria-label="Barcona and co-founder links">
-              <p class="about-note">// built together</p>
-              <a class="about-resource" href="https://barconasystems.de/" rel="external noreferrer"><span class="resource-label">Official website · Barcona Systems</span><span>barconasystems.de <span aria-hidden="true">↗</span></span></a>
-              <a class="about-resource" href="https://thegreatwave21.github.io/barcona-systems/" rel="external noreferrer"><span class="resource-label">Project page · Kenan</span><span>thegreatwave21.github.io/barcona-systems <span aria-hidden="true">↗</span></span></a>
-              <a class="about-resource" href="https://thegreatwave21.github.io/" rel="external noreferrer"><span class="resource-label">Co-founder · Kenan</span><span>TheGreatWave21 <span aria-hidden="true">↗</span></span></a>
+
+              <a class="about-resource" href="https://barconasystems.de/" rel="external noreferrer"><span class="resource-label">Official website · Barcona Systems</span><span>barconasystems.de</span></a>
+              <a class="about-resource" href="https://thegreatwave21.github.io/barcona-systems/" rel="external noreferrer"><span class="resource-label">Project page · Kenan</span><span>thegreatwave21.github.io/barcona-systems</span></a>
+              <a class="about-resource" href="https://thegreatwave21.github.io/" rel="external noreferrer"><span class="resource-label">Co-founder · Kenan</span><span>TheGreatWave21</span></a>
               <p class="about-footnote">Software + engineering.<br>From an idea to a working system.</p>
             </aside>
           </div>
-        </section>
-        <section class="terminal-section projects-section" id="projects" aria-labelledby="projects-title">
-          <p class="prompt"><span class="prompt-user">visitor@portfolio</span> <span class="prompt-path">~</span> <span class="prompt-symbol">%</span> <span class="command">ls ./projects</span></p>
-          <div class="section-heading"><h2 id="projects-title">Selected projects</h2><span>4 directories</span></div>
-        <article class="project" id="barcona" aria-labelledby="barcona-title">
-          <div class="project-heading"><span class="project-index" aria-hidden="true">01</span><h3 id="barcona-title">Barcona Systems</h3><span class="project-category">computer vision</span></div>
-          <p class="project-description">Camera-based inventory and barcode recognition.</p>
-          <details class="project-info" data-project="barcona">
-            <summary><span class="summary-label">more info<span class="sr-only"> about Barcona Systems</span></span><span class="summary-symbol" aria-hidden="true">+</span></summary>
-            <div class="info-output">
-              <pre class="code-output" aria-hidden="true" hidden></pre>
-              <div class="info-body"><p>BARCONA AI turns warehouse camera images into barcode values, shelf assignments and status flags. It is designed for cameras on existing forklifts or an autonomous scanning robot, helping keep track of inventory during everyday operations.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Collaborative project</span><a class="project-website" href="https://barconasystems.de/" rel="external noreferrer">Visit website <span aria-hidden="true">↗</span></a></div></div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading"><h2 id="contact-title">Let’s connect.</h2></div>
+        <div class="contact-grid">
+          <div class="contact-intro">
+            <p>Good ideas start with a conversation.</p>
+            <a class="contact-direct" href="https://github.com/Flipper-Black/Flipper-Black.github.io/issues/new" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg> Open a GitHub issue <svg class="icon external" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            <a class="contact-direct" href="mailto:philipp.luca.wirth@icloud.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email me</a>
+          </div>
+          <form class="composer" hidden>
+            <fieldset class="channels">
+              <legend class="sr-only">Contact method</legend>
+              <label><input type="radio" name="channel" value="issue" checked> <svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg> GitHub issue</label>
+              <label><input type="radio" name="channel" value="email"> <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email</label>
+            </fieldset>
+            <div class="status-line" id="contact-status" role="status">GitHub opens your draft for review. Published issues are public.</div>
+            <div class="composer-fields">
+              <label id="category-field">Issue type
+                <select id="category" name="category"><option value="">General feedback</option><option value="Bug">Report a bug</option><option value="Suggestion">Suggest an improvement</option></select>
+              </label>
+              <label>Subject <input type="text" name="subject" required maxlength="120" placeholder="A short summary" autocomplete="off"></label>
+              <label class="message-field">Message <textarea name="message" rows="4" required maxlength="2400" placeholder="Tell me what’s on your mind"></textarea></label>
             </div>
-          </details>
-        </article>
-        <article class="project" id="magnetic-carousel" aria-labelledby="magnetic-carousel-title">
-          <div class="project-heading"><span class="project-index" aria-hidden="true">02</span><h3 id="magnetic-carousel-title">GYPT — Magnetic Carousel</h3><span class="project-category">experimental physics</span></div>
-          <p class="project-description">Investigating magnetic motion at Phaenovum.</p>
-          <details class="project-info" data-project="magnetic-carousel">
-            <summary><span class="summary-label">more info<span class="sr-only"> about GYPT — Magnetic Carousel</span></span><span class="summary-symbol" aria-hidden="true">+</span></summary>
-            <div class="info-output">
-              <pre class="code-output" aria-hidden="true" hidden></pre>
-              <div class="info-body"><p>A GYPT research project at Phaenovum exploring a steel ball above a rotating disc of alternating magnets. The experiment investigates why the ball can travel with or against the disc’s rotation, and how changing the setup affects its motion.</p>
-                <a class="info-source" href="https://iypt.org/iypt-2027-problems/" rel="external noreferrer">Problem 16 · Official description <span aria-hidden="true">↗</span></a><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Research in progress</span></div></div>
-            </div>
-          </details>
-        </article>
-        <article class="project" id="heronshield" aria-labelledby="heronshield-title">
-          <div class="project-heading"><span class="project-index" aria-hidden="true">03</span><h3 id="heronshield-title">HeronShield</h3><span class="project-category">ai & automation</span></div>
-          <p class="project-description">Vision-guided water spray to help protect fish ponds.</p>
-          <details class="project-info" data-project="heronshield">
-            <summary><span class="summary-label">more info<span class="sr-only"> about HeronShield</span></span><span class="summary-symbol" aria-hidden="true">+</span></summary>
-            <div class="info-output">
-              <pre class="code-output" aria-hidden="true" hidden></pre>
-              <div class="info-body"><p>A camera monitors the pond while AI identifies approaching herons. When a heron is detected, the system activates a directed spray of water to deter it and help protect the fish.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Pond protection</span></div></div>
-            </div>
-          </details>
-        </article>
-        <article class="project" id="zeroxwaste" aria-labelledby="zeroxwaste-title">
-          <div class="project-heading"><span class="project-index" aria-hidden="true">04</span><h3 id="zeroxwaste-title">ZeroXWaste</h3><span class="project-category">robotics</span></div>
-          <p class="project-description">Camera-based waste sorting. Four bins. One rotating plate.</p>
-          <details class="project-info" data-project="zeroxwaste">
-            <summary><span class="summary-label">more info<span class="sr-only"> about ZeroXWaste</span></span><span class="summary-symbol" aria-hidden="true">+</span></summary>
-            <div class="info-output">
-              <pre class="code-output" aria-hidden="true" hidden></pre>
-              <div class="info-body"><p>A camera identifies waste placed on a sorting plate and assigns it to one of four categories: organic waste, lightweight packaging (Gelber Sack), residual waste or paper. The plate then turns towards the corresponding bin to guide the item into the right compartment.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Waste sorting</span></div></div>
-            </div>
-          </details>
-        </article>
-        </section>
-        <section class="terminal-section contact-section" id="contact" aria-labelledby="contact-title">
-          <p class="prompt"><span class="prompt-user">visitor@portfolio</span> <span class="prompt-path">~</span> <span class="prompt-symbol">%</span> <span class="command">cat contact.json</span></p>
-          <h2 id="contact-title" class="sr-only">Connect with me</h2>
-          <div class="contact-output"><span class="brace" aria-hidden="true">{</span><p><span class="json-key">"github"</span><span class="punctuation">:</span> <a href="https://github.com/Flipper-Black" rel="external noreferrer">"Flipper-Black" <span aria-hidden="true">↗</span></a><span class="punctuation">,</span></p><p><span class="json-key">"linkedin"</span><span class="punctuation">:</span> <a href="https://www.linkedin.com/in/philipp-wirth-398b2a384/" rel="external noreferrer">"Philipp Wirth" <span aria-hidden="true">↗</span></a></p><span class="brace" aria-hidden="true">}</span></div>
-          <p class="contact-note"># Good ideas start with a conversation. Let’s connect.</p>
-        </section>
-        <p class="prompt final-prompt" aria-hidden="true"><span class="prompt-user">visitor@portfolio</span> <span class="prompt-path">~</span> <span class="prompt-symbol">%</span> <span class="cursor"></span></p>
-        <p class="sr-only" id="terminal-announcement" role="status" aria-live="polite"></p>
-      </main>
-      <footer class="statusbar"><span><span class="status-dot" aria-hidden="true"></span>4 projects · endless curiosity</span><div><button class="motion-toggle" type="button" aria-pressed="false" hidden>Motion: on</button><span class="encoding">UTF-8</span><span>zsh</span></div></footer>
-    </div>
-    <div class="desktop-footer"><span>Built with HTML, CSS &amp; curiosity.</span><button class="restore-terminal" type="button" hidden><span aria-hidden="true">&gt;_</span> Open terminal</button><a href="https://github.com/Flipper-Black/Flipper-Black.github.io" rel="external noreferrer">View source <span aria-hidden="true">↗</span></a></div>
+            <button type="submit" class="composer-submit" data-channel="issue">
+              <span class="submit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></span><span id="submit-label">Open GitHub draft</span>
+              <span class="gesture-hint" aria-hidden="true">Slide or click</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer"><span>Philipp Wirth <span class="footer-divider">/</span> Flipper-Black</span><a href="#welcome">Back to top</a></footer>
+    </main>
   </div>
 </body>
 </html>
