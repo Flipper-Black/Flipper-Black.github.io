@@ -1,4 +1,5 @@
-/* Gradient ASCII by David Haz / React Bits. Adapted for this portfolio.
+/* Gradient ASCII by David Haz / React Bits. Shader and defaults match the source.
+   The wrapper connects the renderer to this static site.
    License: react-bits-LICENSE.md */
 
 const MAX_COLORS = 8;

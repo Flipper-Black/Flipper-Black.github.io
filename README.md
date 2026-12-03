@@ -4,8 +4,8 @@
 
 A buildless GitHub Pages portfolio with four projects in computer vision, automation, robotics, and experimental physics, plus the founding story of Barcona Systems.
 
-- The hero uses React Bits’ Gradient ASCII. A static canvas takes over when WebGL is unavailable. The Motion button remembers the visitor’s preference and the site honors reduced motion.
-- The sidebar branches into the four projects. Project details are native disclosures and work without JavaScript.
+- The hero uses the default Atmosphere and Horizon demo from React Bits’ Gradient ASCII, with its published static preview as the fallback. The horizon compresses into a multicolor dashed reading-progress bar on scroll. The Motion button remembers the visitor’s preference and the site honors reduced motion.
+- The on-demand menu branches into the four projects. Project details are native disclosures and work without JavaScript.
 - The contact composer opens a prefilled GitHub issue or email draft for the visitor to review and submit. Direct contact links also work without JavaScript.
 
 ## Local development
@@ -18,4 +18,4 @@ Open [the local site](http://127.0.0.1:4174/). Edit `index.html`, `styles.css`, 
 
 ## Credits
 
-[React Bits](https://reactbits.dev/backgrounds/gradient-ascii) by David Haz supplies the adapted Gradient ASCII shader. Other UI interactions draw on the React Bits catalog. The shader and self-hosted fonts have license notices in `assets/`.
+[React Bits](https://reactbits.dev/backgrounds/gradient-ascii) by David Haz supplies the Gradient ASCII shader, demo defaults, and static preview. Other UI interactions draw on the React Bits catalog. The shader and self-hosted fonts have license notices in `assets/`.
