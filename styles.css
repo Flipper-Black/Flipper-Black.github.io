@@ -62,6 +62,8 @@ h1, h2, h3, p { margin: 0; }
   background: #080c16;
 }
 .masthead-inner {
+  position: relative;
+  z-index: 1;
   width: min(100% - var(--gutter) * 2, var(--page-width));
   min-height: calc(var(--nav-height) - 1px);
   margin-inline: auto;
@@ -86,6 +88,7 @@ h1, h2, h3, p { margin: 0; }
   padding: .5rem .72rem .5rem .86rem;
   border: 1px solid var(--line);
   border-radius: 7px;
+  background: var(--bg);
   color: var(--text);
   cursor: pointer;
   font-weight: 600;
@@ -113,12 +116,35 @@ h1, h2, h3, p { margin: 0; }
 @keyframes menu-in {
   from { transform: translateY(-.35rem); }
 }
-.pixel-progress { position: absolute; inset: auto 0 -1px; pointer-events: none; height: 2px; }
+.pixel-progress {
+  --dash-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 12px);
+  --horizon-palette: linear-gradient(90deg, #1e3fd8, #38bdf8 22%, #a5d8ff 38%, #f6f8ff 50%, #a5d8ff 64%, #38bdf8 78%, #1e3fd8);
+  --fold: var(--horizon-collapse, 0);
+  --dashes: clamp(0, calc((var(--fold) - .22) / .78), 1);
+  position: absolute;
+  inset: auto 0 -1px;
+  height: calc(3px + 17px * (1 - var(--fold)));
+  opacity: clamp(0, calc(var(--fold) * 4), 1);
+  pointer-events: none;
+}
+.pixel-progress::before,
+.pixel-progress::after,
+.pixel-progress span { position: absolute; inset: 0; }
+.pixel-progress::before,
+.pixel-progress::after { content: ''; }
+.pixel-progress::before {
+  background: url('./assets/gradient-ascii-still.webp') center top / 100% 240% no-repeat;
+  opacity: calc(1 - var(--dashes));
+}
+.pixel-progress::after,
 .pixel-progress span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: repeating-linear-gradient(to right,#73aaff 0 8px,transparent 8px 11px);
+  background: var(--horizon-palette) var(--read-progress, 0%) center / 145% 100% no-repeat;
+  mask-image: var(--dash-mask);
+}
+.pixel-progress::after { opacity: calc(var(--dashes) * .33); }
+.pixel-progress span {
+  z-index: 1;
+  opacity: var(--dashes);
   clip-path: inset(0 calc(100% - var(--read-progress, 0%)) 0 0);
 }
 
@@ -161,6 +187,7 @@ main { min-width: 0; }
   position: absolute;
   z-index: -1;
   inset: 0;
+  transform: translateY(var(--horizon-rise, 0px));
   background: url('./assets/gradient-ascii-still.webp') center / 100% 100% no-repeat;
 }
 .hero-visual[data-render] { background: none; }
@@ -407,4 +434,6 @@ main { min-width: 0; }
 html[data-motion="paused"] { scroll-behavior: auto; }
 html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-motion="paused"] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 
+html[data-motion="paused"] .hero-visual { transform: none; }
+html[data-motion="paused"] .pixel-progress { --fold: 1; opacity: var(--page-scrolled, 0); }
 html[data-motion="paused"] .gesture-hint { display: none; }

@@ -4,6 +4,7 @@ const motionButton = document.querySelector('.motion-toggle');
 const heroTools = document.querySelector('.hero-tools');
 const lattice = document.querySelector('.lattice');
 const visual = document.querySelector('.hero-visual');
+const hero = visual.parentElement;
 let gradient;
 let userPaused = false;
 
@@ -47,7 +48,7 @@ heroTools.hidden = false;
 lattice.hidden = false;
 visual.dataset.render = 'loading';
 // The React Bits Atmosphere demo uses the component defaults.
-import('./assets/gradient-ascii.js?v=20261203b').then(({ mountGradientASCII }) => {
+import('./assets/gradient-ascii.js?v=20261203c').then(({ mountGradientASCII }) => {
   gradient = mountGradientASCII(visual, document.querySelector('#gradient-ascii'), {
     onReady() {
       visual.dataset.render = 'webgl';
@@ -121,8 +122,16 @@ function updateNavigation() {
   scrollFrame = 0;
   const maxScroll = document.documentElement.scrollHeight - innerHeight;
   const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+  const headerHeight = header.offsetHeight;
+  const heroBounds = hero.getBoundingClientRect();
+  const heroTravel = Math.max(0, headerHeight - heroBounds.top);
+  const leaving = Math.min(1, heroTravel / Math.max(1, heroBounds.height));
+  const collapse = Math.max(0, (leaving - .48) / .52);
+  hero.style.setProperty('--horizon-rise', `${Math.min(heroTravel * .16, 104)}px`);
+  root.style.setProperty('--horizon-collapse', collapse);
+  root.style.setProperty('--page-scrolled', Number(progress > 0));
   root.style.setProperty('--read-progress', `${progress * 100}%`);
-  const guide = header.offsetHeight + Math.min(innerHeight * .25, 190);
+  const guide = headerHeight + Math.min(innerHeight * .25, 190);
   const section = progress > .99 ? sections.at(-1) : sections.findLast(item => item.getBoundingClientRect().top <= guide) ?? sections[0];
   const project = section.id === 'projects' && document.getElementById(location.hash.slice(1));
   const activeProject = project?.classList?.contains('project') && project.querySelector('details').open

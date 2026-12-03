@@ -4,7 +4,7 @@
 
 A buildless GitHub Pages portfolio with four projects in computer vision, automation, robotics, and experimental physics, plus the founding story of Barcona Systems.
 
-- The hero uses the default Atmosphere and Horizon demo from React Bits’ Gradient ASCII, with its published static preview as the fallback. The Motion button remembers the visitor’s preference and the site honors reduced motion.
+- The hero uses the default Atmosphere and Horizon demo from React Bits’ Gradient ASCII, with its published static preview as the fallback. The horizon compresses into a multicolor dashed reading-progress bar on scroll. The Motion button remembers the visitor’s preference and the site honors reduced motion.
 - The on-demand menu branches into the four projects. Project details are native disclosures and work without JavaScript.
 - The contact composer opens a prefilled GitHub issue or email draft for the visitor to review and submit. Direct contact links also work without JavaScript.
 
