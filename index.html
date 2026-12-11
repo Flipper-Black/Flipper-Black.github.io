@@ -18,13 +18,18 @@
   <meta property="og:url" content="https://flipper-black.github.io/">
   <meta property="og:title" content="Philipp Wirth — Code, engineering &amp; experiments">
   <meta property="og:description" content="Projects at the intersection of software, engineering, and experimental physics.">
+  <meta property="og:image" content="https://flipper-black.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Philipp Wirth — I build software for the physical world.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080c16">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261203d">
-  <script type="module" src="./interactions.js?v=20261203d"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261211">
+  <script type="module" src="./interactions.js?v=20261211"></script>
   <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://flipper-black.goatcounter.com/count"></script>
 </head>
 <body>
@@ -41,7 +46,7 @@
             <li><a href="#projects">Projects</a>
               <ul id="project-links"><li><a href="#barcona">Barcona Systems</a></li><li><a href="#magnetic-carousel">GYPT — Magnetic Carousel</a></li><li><a href="#heronshield">HeronShield</a></li><li><a href="#zeroxwaste">ZeroXWaste</a></li></ul>
             </li>
-            <li><a href="#wrapped">Codex Wrapped</a></li>
+            <li><a href="#wrapped">Claude Code Wrapped</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="#play">Play Neon Drift</a></li>
@@ -96,7 +101,9 @@
               <span class="project-category">computer vision</span>
               <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
             </summary>
-            <div class="info-output"><p>BARCONA AI turns warehouse camera images into barcode values, shelf assignments and status flags. It is designed for cameras on existing forklifts or an autonomous scanning robot, helping keep track of inventory during everyday operations.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Collaborative project</span><a class="project-website" href="https://barconasystems.de/" rel="external noreferrer">Visit website</a></div></div>
+            <div class="info-output"><p>Barqona, our AI, turns warehouse camera images into barcode values, shelf assignments and status flags. It is designed for cameras on existing forklifts or an autonomous scanning robot, helping keep track of inventory during everyday operations.</p>
+              <p class="project-built"><strong>Built so far:</strong> the Barqona scan analyser for the browser, Windows and macOS, plus the scanner robot’s software on a Jetson Orin with YOLO detection, LiDAR navigation and a warehouse simulation.</p>
+              <video class="project-film" controls preload="none" playsinline poster="./assets/barqona-film-poster.jpg" width="1920" height="1080" aria-label="Barqona film, 51 seconds"><source src="./assets/barqona-film.mp4" type="video/mp4"></video><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Collaborative project</span><a class="project-website" href="https://barconasystems.de/" rel="external noreferrer">Visit website</a></div></div>
           </details>
         </article>
         <article class="project" id="magnetic-carousel" aria-label="GYPT — Magnetic Carousel">
@@ -108,6 +115,7 @@
               <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
             </summary>
             <div class="info-output"><p>A GYPT research project at Phaenovum exploring a steel ball above a rotating disc of alternating magnets. The experiment investigates why the ball can travel with or against the disc’s rotation, and how changing the setup affects its motion.</p>
+                <p class="project-built"><strong>Built so far:</strong> an OpenCV tracker for 240&nbsp;fps footage that measures the ball’s position, velocity and acceleration in both the lab frame and the rotating disc’s frame, plus CAD-designed magnet holders and bearing supports for the test rig.</p>
                 <a class="info-source" href="https://iypt.org/iypt-2027-problems/" rel="external noreferrer">Problem 16 · Official description</a><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Research in progress</span></div></div>
           </details>
         </article>
@@ -138,17 +146,12 @@
 
       <section class="section event-panel" id="wrapped" aria-labelledby="wrapped-title">
         <div class="event-copy">
-          <h2 id="wrapped-title">Codex Wrapped 2026</h2>
-          <p>CLI unlocks <time datetime="2026-12-20">December 20</time> at local midnight.</p>
-          <a href="https://github.com/numman-ali/codex-wrapped" rel="external noreferrer">View the CLI</a>
+          <h2 id="wrapped-title">Claude Code Wrapped 2026</h2>
+          <p>A year with Claude Code, wrapped: sessions, patterns and habits in one review. Available now as a plugin.</p>
+          <a href="https://github.com/SabhyaC26/cc-wrapped" rel="external noreferrer">View the plugin</a>
         </div>
-        <div class="event-clock" role="timer" aria-label="Time until Codex Wrapped unlocks" hidden>
-          <div class="clock-unit" aria-hidden="true" data-unit="days"><span class="clock-number">00</span><span class="clock-label">Days</span></div>
-          <div class="clock-unit" aria-hidden="true" data-unit="hours"><span class="clock-number">00</span><span class="clock-label">Hours</span></div>
-          <div class="clock-unit" aria-hidden="true" data-unit="minutes"><span class="clock-number">00</span><span class="clock-label">Minutes</span></div>
-          <div class="clock-unit" aria-hidden="true" data-unit="seconds"><span class="clock-number">00</span><span class="clock-label">Seconds</span></div>
-        </div>
-        <p class="event-open" hidden>Codex Wrapped is available.</p>
+        <pre class="event-command" aria-label="Install commands"><code><span class="prompt">$ </span>claude plugin marketplace add SabhyaC26/cc-wrapped
+<span class="prompt">$ </span>claude plugin install cc-wrapped</code></pre>
       </section>
 
       <section class="section about-section" id="about" aria-labelledby="about-title">
@@ -161,6 +164,9 @@
               <div class="about-chapter"><h3>What I enjoy about it</h3>
                 <p>I like working where code has a visible effect in the real world. With Barcona, that means bringing software, cameras, and engineering together, testing ideas, and improving them until the pieces work as a system.</p>
                 <p>Building it with Kenan makes that process even more interesting: sharing ideas, solving problems together, and learning as we go. That mix of curiosity, collaboration, and hands-on work is what draws me to projects like this.</p>
+              </div>
+              <div class="about-chapter"><h3>Beyond Barcona</h3>
+                <p>At Phaenovum I research the Magnetic Carousel for GYPT: I design and print the parts of the rig, film the ball at 240&nbsp;fps, track it in Python and compare the measurements with theory. In between, I build smaller camera projects like HeronShield and ZeroXWaste, and games like Neon Drift.</p>
               </div>
             </div>
             <aside class="about-links" aria-label="Barcona and co-founder links">
@@ -178,8 +184,8 @@
         <div class="contact-grid">
           <div class="contact-intro">
             <p>Have a question, an idea, or feedback on the site?</p>
-            <a class="contact-direct" href="https://github.com/Flipper-Black/Flipper-Black.github.io/issues/new" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg> Open a GitHub issue <svg class="icon external" aria-hidden="true"><use href="#icon-external"/></svg></a>
-            <a class="contact-direct" href="mailto:milchiger_vereidigt_5w@icloud.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email me</a>
+            <a class="contact-direct" href="https://github.com/Flipper-Black/Flipper-Black.github.io/issues/new" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg><span><strong>Open a GitHub issue</strong><small>Public · bugs and ideas</small></span><svg class="icon external" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            <a class="contact-direct" href="mailto:milchiger_vereidigt_5w@icloud.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg><span><strong>Email me</strong><small>Private · straight to my inbox</small></span></a>
           </div>
           <form class="composer" hidden>
             <fieldset class="channels">
