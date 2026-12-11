@@ -258,51 +258,6 @@ submit.addEventListener('click', event => {
 });
 
 const eventPanel = document.querySelector('.event-panel');
-const eventClock = eventPanel.querySelector('.event-clock');
-const clockNumbers = [...eventClock.querySelectorAll('.clock-number')];
-const unlockTime = new Date(2026, 11, 20).getTime();
-let countdownTimeout;
-
-function updateCountdown() {
-  const ms = unlockTime - Date.now();
-  if (ms <= 0) {
-    eventClock.hidden = true;
-    eventPanel.querySelector('.event-open').hidden = false;
-    return;
-  }
-  const seconds = Math.ceil(ms / 1000);
-  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
-  for (const [index, cell] of clockNumbers.entries()) {
-    const next = String(values[index]).padStart(2, '0');
-    // Keep digits in place and roll only the positions that change.
-    if (!cell.children.length) cell.textContent = '';
-    for (const [position, digit] of [...next].entries()) {
-      const current = cell.children[position];
-      if (current?.textContent === digit) continue;
-      const replacement = document.createElement('span');
-      replacement.className = 'clock-digit';
-      replacement.textContent = digit;
-      if (current) current.replaceWith(replacement);
-      else cell.append(replacement);
-    }
-    while (cell.children.length > next.length) cell.lastElementChild.remove();
-  }
-  const units = ['day', 'hour', 'minute', 'second'];
-  const remaining = values.map((value, i) => `${value} ${units[i]}${value === 1 ? '' : 's'}`);
-  eventClock.setAttribute('aria-label', `Codex Wrapped unlocks in ${remaining.join(', ')}`);
-  eventClock.hidden = false;
-  countdownTimeout = setTimeout(updateCountdown, (ms % 1000 || 1000) + 10);
-}
-
-function syncCountdown() {
-  clearTimeout(countdownTimeout);
-  if (!document.hidden) updateCountdown();
-}
-
-document.addEventListener('visibilitychange', syncCountdown);
-addEventListener('pageshow', syncCountdown);
-syncCountdown();
-
 eventPanel.addEventListener('pointermove', event => {
   if (event.pointerType === 'touch' || !motionEnabled()) return;
   const { left, top } = eventPanel.getBoundingClientRect();

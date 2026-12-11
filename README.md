@@ -6,7 +6,8 @@ A buildless GitHub Pages portfolio with four projects in computer vision, automa
 
 - The hero uses the default Atmosphere and Horizon demo from React Bits’ Gradient ASCII, with its published static preview as the fallback. The horizon compresses into a multicolor dashed reading-progress bar on scroll. The Motion button remembers the visitor’s preference and the site honors reduced motion.
 - The on-demand menu branches into the four projects. Project details are native disclosures and work without JavaScript.
-- The event panel counts down to the Codex Wrapped CLI’s December 20 unlock in each visitor’s local time. Its rolling digits and pointer spotlight draw on React Bits.
+- The event panel points to the Claude Code Wrapped plugin with its install commands. Its pointer spotlight draws on React Bits.
+- The Barcona Systems project plays the Barqona film (`assets/barqona-film.mp4`, H.264, loaded only on play).
 - Neon Drift is a separate, buildless Endless edition with the fully upgraded Sovereign fixed as the ship. Pick one of four difficulties and steer with the mouse, arrow keys, or the touch pad.
 - The contact composer opens a prefilled GitHub issue or email draft for the visitor to review and submit. Direct contact links also work without JavaScript.
 
