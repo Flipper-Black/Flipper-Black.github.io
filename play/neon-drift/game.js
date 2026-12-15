@@ -458,14 +458,14 @@ function drawGate(gate, accent) {
   metal.addColorStop(.26, '#263748');
   metal.addColorStop(.6, '#202f41');
   metal.addColorStop(1, '#0d1420');
+  const caps = [];
   let left = 0;
   for (const lane of lanes) {
     const start = (lane.center - lane.width / 2) * width;
     const end = (lane.center + lane.width / 2) * width;
     const capColor = lane.bonus ? '#ffd678' : color;
     drawBarrier(left, start, y, color, metal);
-    drawGateCap(start, y, -5, capColor);
-    drawGateCap(end, y, 0, capColor);
+    caps.push([start, -5, capColor], [end, 0, capColor]);
     if (!gate.passed && (lane.bonus || gate.energy)) {
       ctx.save();
       ctx.translate(lane.center * width, y);
@@ -483,6 +483,8 @@ function drawGate(gate, accent) {
     left = end;
   }
   drawBarrier(left, width, y, color, metal);
+  // Caps go last so the next barrier cannot cover them.
+  for (const [edge, offset, capColor] of caps) drawGateCap(edge, y, offset, capColor);
 }
 
 function draw(now) {
