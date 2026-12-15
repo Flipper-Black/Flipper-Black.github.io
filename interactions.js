@@ -1,10 +1,12 @@
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionButton = document.querySelector('.motion-toggle');
+const motionCaption = motionButton.querySelector('.motion-caption');
+const loops = document.querySelectorAll('video[data-loop]');
 const heroTools = document.querySelector('.hero-tools');
 const lattice = document.querySelector('.lattice');
-const visual = document.querySelector('.hero-visual');
-const hero = visual.parentElement;
+const visual = document.querySelector('.backdrop');
+const hero = document.querySelector('.hero');
 let gradient;
 let userPaused = false;
 
@@ -22,7 +24,8 @@ function applyMotion() {
   const running = motionEnabled();
   root.dataset.motion = running ? 'active' : 'paused';
   motionButton.hidden = reducedMotion.matches;
-  motionButton.setAttribute('aria-pressed', String(running));
+  motionCaption.textContent = running ? 'Pause motion' : 'Play motion';
+  if (!running) for (const video of loops) video.pause();
   gradient?.setMotion(running);
 }
 
@@ -115,7 +118,7 @@ addEventListener('hashchange', () => {
 });
 revealProject(location.hash);
 
-const sections = ['welcome', 'projects', 'wrapped', 'about', 'contact', 'play'].map(id => document.getElementById(id));
+const sections = ['welcome', 'projects', 'about', 'contact'].map(id => document.getElementById(id));
 const header = document.querySelector('.masthead');
 let scrollFrame = 0;
 function updateNavigation() {
@@ -123,12 +126,8 @@ function updateNavigation() {
   const maxScroll = document.documentElement.scrollHeight - innerHeight;
   const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
   const headerHeight = header.offsetHeight;
-  const heroBounds = hero.getBoundingClientRect();
-  const heroTravel = Math.max(0, headerHeight - heroBounds.top);
-  const leaving = Math.min(1, heroTravel / Math.max(1, heroBounds.height));
-  const collapse = Math.max(0, (leaving - .48) / .52);
-  hero.style.setProperty('--horizon-rise', `${Math.min(heroTravel * .16, 104)}px`);
-  root.style.setProperty('--horizon-collapse', collapse);
+  // The backdrop runs at full strength in the hero, then dims and turns blue so text on top stays readable.
+  root.style.setProperty('--backdrop-dim', Math.min(1, scrollY / (hero.offsetHeight * .7)));
   root.style.setProperty('--page-scrolled', Number(progress > 0));
   root.style.setProperty('--read-progress', `${progress * 100}%`);
   const guide = headerHeight + Math.min(innerHeight * .25, 190);
@@ -151,7 +150,12 @@ addEventListener('scroll', queueNavigation, { passive: true });
 addEventListener('resize', queueNavigation, { passive: true });
 addEventListener('hashchange', queueNavigation);
 for (const panel of document.querySelectorAll('.project-info')) {
-  panel.addEventListener('toggle', queueNavigation);
+  panel.addEventListener('toggle', () => {
+    queueNavigation();
+    const video = panel.querySelector('video');
+    if (!panel.open) video?.pause();
+    else if (video?.matches('[data-loop]') && motionEnabled()) video.play().catch(() => {});
+  });
 }
 new ResizeObserver(queueNavigation).observe(document.querySelector('main'));
 queueNavigation();
@@ -160,21 +164,16 @@ const form = document.querySelector('.composer');
 const submit = form.querySelector('button[type="submit"]');
 const submitText = document.querySelector('#submit-label');
 const submitIcon = submit.querySelector('use');
-const hint = submit.querySelector('.gesture-hint');
 const status = document.querySelector('#contact-status');
 const category = document.querySelector('#category');
 const categoryField = document.querySelector('#category-field');
-const issueLink = document.querySelector('.contact-direct[href*="/issues/new"]');
-const mailLink = document.querySelector('.contact-direct[href^="mailto:"]');
 
 function setChannel() {
   const issue = form.elements.channel.value === 'issue';
   categoryField.hidden = !issue;
   category.disabled = !issue;
-  submit.dataset.channel = issue ? 'issue' : 'email';
   submitText.textContent = issue ? 'Open GitHub draft' : 'Open email draft';
   submitIcon.setAttribute('href', issue ? '#icon-external' : '#icon-send');
-  hint.textContent = issue ? 'Slide or click' : 'Pull or click';
   status.textContent = issue
     ? 'GitHub opens your draft for review. Published issues are public.'
     : 'Review and send your draft in your email app.';
@@ -194,16 +193,15 @@ form.addEventListener('submit', event => {
     return;
   }
   if (form.elements.channel.value === 'email') {
-    const draft = new URL(mailLink.href);
     const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\r?\n/g, '\r\n'))}`;
     const link = document.createElement('a');
-    link.href = `${draft.href}?${query}`;
+    link.href = `mailto:${form.dataset.email}?${query}`;
     link.click();
     status.textContent = 'Send the draft from your email app.';
     return;
   }
   const link = document.createElement('a');
-  const draft = new URL(issueLink.href);
+  const draft = new URL(form.dataset.issues);
   draft.searchParams.set('title', category.value ? `${category.value}: ${subject}` : subject);
   draft.searchParams.set('body', message);
   link.href = draft.href;
@@ -211,101 +209,4 @@ form.addEventListener('submit', event => {
   link.rel = 'noopener noreferrer';
   link.click();
   status.textContent = 'Review and submit the draft in GitHub. GitHub may ask you to sign in.';
-});
-
-let gesture;
-let suppressClick = false;
-function moveGesture(event) {
-  if (!gesture || event.pointerId !== gesture.id) return;
-  const offset = (event.clientX - gesture.start) * gesture.direction;
-  gesture.distance = Math.max(0, offset);
-  gesture.moved ||= Math.abs(event.clientX - gesture.start) > 8;
-  const travel = gesture.direction === 1 ? Math.min(gesture.distance, submit.clientWidth - 44) : Math.min(gesture.distance * .52, 22);
-  submit.style.setProperty('--gesture-offset', `${travel * gesture.direction}px`);
-  submit.toggleAttribute('data-dragging', gesture.moved);
-}
-
-function finishGesture(event) {
-  if (!gesture || event.pointerId !== gesture.id) return;
-  const completed = event.type === 'pointerup' && gesture.distance >= gesture.threshold;
-  suppressClick = gesture.moved;
-  gesture = undefined;
-  submit.removeAttribute('data-dragging');
-  submit.style.removeProperty('--gesture-offset');
-  if (completed) form.requestSubmit(submit);
-}
-
-submit.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0 || !motionEnabled()) return;
-  suppressClick = false;
-  const direction = submit.dataset.channel === 'issue' ? 1 : -1;
-  gesture = {
-    id: event.pointerId, start: event.clientX, direction, distance: 0, moved: false,
-    threshold: direction === 1 ? Math.min(125, submit.clientWidth * .4) : 33
-  };
-  submit.setPointerCapture(event.pointerId);
-});
-submit.addEventListener('pointermove', moveGesture);
-submit.addEventListener('pointerup', event => {
-  moveGesture(event);
-  finishGesture(event);
-});
-submit.addEventListener('pointercancel', finishGesture);
-submit.addEventListener('lostpointercapture', finishGesture);
-submit.addEventListener('click', event => {
-  if (event.detail > 0 && suppressClick) event.preventDefault();
-  suppressClick = false;
-});
-
-const eventPanel = document.querySelector('.event-panel');
-const eventClock = eventPanel.querySelector('.event-clock');
-const clockNumbers = [...eventClock.querySelectorAll('.clock-number')];
-const unlockTime = new Date(2026, 11, 20).getTime();
-let countdownTimeout;
-
-function updateCountdown() {
-  const ms = unlockTime - Date.now();
-  if (ms <= 0) {
-    eventClock.hidden = true;
-    eventPanel.querySelector('.event-open').hidden = false;
-    return;
-  }
-  const seconds = Math.ceil(ms / 1000);
-  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
-  for (const [index, cell] of clockNumbers.entries()) {
-    const next = String(values[index]).padStart(2, '0');
-    // Keep digits in place and roll only the positions that change.
-    if (!cell.children.length) cell.textContent = '';
-    for (const [position, digit] of [...next].entries()) {
-      const current = cell.children[position];
-      if (current?.textContent === digit) continue;
-      const replacement = document.createElement('span');
-      replacement.className = 'clock-digit';
-      replacement.textContent = digit;
-      if (current) current.replaceWith(replacement);
-      else cell.append(replacement);
-    }
-    while (cell.children.length > next.length) cell.lastElementChild.remove();
-  }
-  const units = ['day', 'hour', 'minute', 'second'];
-  const remaining = values.map((value, i) => `${value} ${units[i]}${value === 1 ? '' : 's'}`);
-  eventClock.setAttribute('aria-label', `Codex Wrapped unlocks in ${remaining.join(', ')}`);
-  eventClock.hidden = false;
-  countdownTimeout = setTimeout(updateCountdown, (ms % 1000 || 1000) + 10);
-}
-
-function syncCountdown() {
-  clearTimeout(countdownTimeout);
-  if (!document.hidden) updateCountdown();
-}
-
-document.addEventListener('visibilitychange', syncCountdown);
-addEventListener('pageshow', syncCountdown);
-syncCountdown();
-
-eventPanel.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch' || !motionEnabled()) return;
-  const { left, top } = eventPanel.getBoundingClientRect();
-  eventPanel.style.setProperty('--spot-x', `${event.clientX - left}px`);
-  eventPanel.style.setProperty('--spot-y', `${event.clientY - top}px`);
 });

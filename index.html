@@ -5,30 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Philipp Wirth — Developer &amp; Builder</title>
   <meta name="description" content="Turning ideas into working systems. Explore projects in computer vision, automation, engineering, and experimental physics by Flipper-Black.">
-  <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    function restoreHomepageTop() {
-      if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
-    window.addEventListener('pageshow', restoreHomepageTop);
-    window.addEventListener('popstate', restoreHomepageTop);
-  </script>
   <link rel="canonical" href="https://flipper-black.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://flipper-black.github.io/">
   <meta property="og:title" content="Philipp Wirth — Code, engineering &amp; experiments">
   <meta property="og:description" content="Projects at the intersection of software, engineering, and experimental physics.">
+  <meta property="og:image" content="https://flipper-black.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Philipp Wirth — I build software for the physical world.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080c16">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261203d">
-  <script type="module" src="./interactions.js?v=20261203d"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261215b">
+  <script type="module" src="./interactions.js?v=20261215b"></script>
   <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://flipper-black.goatcounter.com/count"></script>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="icon-mark" viewBox="0 0 16 16"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1z" fill="currentColor" stroke="none"/><path d="M9 9h6v6H9z" fill="currentColor" stroke="none" opacity=".42"/></symbol><symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></symbol><symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.6 8.6h3.2v11.2H4.6zM6.2 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zm4 4.6h3.1v1.5h.1c.4-.8 1.4-1.8 3.1-1.8 3.3 0 3.9 2.1 3.9 4.9v6.6h-3.3v-5.9c0-1.4 0-2.8-1.8-2.8-1.8 0-2 1.5-2 2.7v6h-3.2z"/></symbol><symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="icon-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5m0 3.5h.01"/></symbol><symbol id="icon-send" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Zm7.5 2.5L21 3"/></symbol><symbol id="icon-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m-1-8H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></symbol><symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 8h16M8 16h12"/></symbol><symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol></svg>
+  <div class="backdrop" aria-hidden="true"><canvas id="gradient-ascii"></canvas></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">
@@ -39,12 +37,10 @@
           <ul>
             <li><a href="#welcome" aria-current="location">Overview</a></li>
             <li><a href="#projects">Projects</a>
-              <ul id="project-links"><li><a href="#barcona">Barcona Systems</a></li><li><a href="#magnetic-carousel">GYPT — Magnetic Carousel</a></li><li><a href="#heronshield">HeronShield</a></li><li><a href="#zeroxwaste">ZeroXWaste</a></li></ul>
+              <ul id="project-links"><li><a href="#barcona">Barcona Systems</a></li><li><a href="#magnetic-carousel">GYPT — Magnetic Carousel</a></li><li><a href="#heronshield">HeronShield</a></li><li><a href="#zeroxwaste">ZeroXWaste</a></li><li><a href="#play">Neon Drift</a></li></ul>
             </li>
-            <li><a href="#wrapped">Codex Wrapped</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="#play">Play Neon Drift</a></li>
           </ul>
           <a class="menu-source" href="https://github.com/Flipper-Black/Flipper-Black.github.io" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg> View source</a>
         </nav>
@@ -55,9 +51,6 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" id="welcome" aria-labelledby="intro-title">
-        <div class="hero-visual" aria-hidden="true">
-          <canvas id="gradient-ascii"></canvas>
-        </div>
         <div class="hero-content">
           <h1 id="intro-title">Hi, I’m <span class="hero-name">Philipp<span>.</span></span></h1>
           <p class="intro-lead">I build software for the physical world.</p>
@@ -68,8 +61,8 @@
           </div>
         </div>
         <div class="hero-tools" hidden>
-          <button type="button" class="motion-toggle" aria-pressed="false">
-            <span class="dial-ticks" aria-hidden="true"></span><span class="motion-caption">Motion</span>
+          <button type="button" class="motion-toggle">
+            <span class="dial-ticks" aria-hidden="true"></span><span class="motion-caption">Play motion</span>
           </button>
           <span class="lattice" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -86,29 +79,34 @@
       </div>
 
       <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading"><h2 id="projects-title">Selected projects</h2><span>4 projects</span></div>
+        <div class="section-heading"><h2 id="projects-title">Selected projects</h2><span>5 projects</span></div>
         <div class="project-list">
         <article class="project" id="barcona" aria-label="Barcona Systems">
           <details class="project-info">
             <summary>
-              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7v18m4-18v18m5-18v18m3-18v18m4-18v18m6-18v18M2 5V3h5m18 0h5v2M2 27v2h5m18 0h5v-2"/></svg>
+              <img class="project-thumb" src="./assets/barqona-thumb.jpg" alt="" width="640" height="360" loading="lazy">
               <span class="project-copy"><span class="project-title">Barcona Systems</span><span class="project-description">Camera-based inventory and barcode recognition.</span></span>
               <span class="project-category">computer vision</span>
               <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
             </summary>
-            <div class="info-output"><p>BARCONA AI turns warehouse camera images into barcode values, shelf assignments and status flags. It is designed for cameras on existing forklifts or an autonomous scanning robot, helping keep track of inventory during everyday operations.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Collaborative project</span><a class="project-website" href="https://barconasystems.de/" rel="external noreferrer">Visit website</a></div></div>
+            <div class="info-output"><p>Barqona, our AI, turns warehouse camera images into barcode values, shelf assignments and status flags. It is designed for cameras on existing forklifts or an autonomous scanning robot, helping keep track of inventory during everyday operations.</p>
+              <p class="project-built"><strong>Built so far:</strong> the Barqona scan analyser for the browser, Windows and macOS, plus the scanner robot’s software on a Jetson Orin with YOLO detection, LiDAR navigation and a warehouse simulation.</p>
+              <video class="project-film" controls preload="none" playsinline poster="./assets/barqona-film-poster.jpg" width="1920" height="1080" aria-label="Barqona film, 51 seconds"><source src="./assets/barqona-film.mp4" type="video/mp4"></video><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>In development</span><span>Role: co-founder</span><a class="project-website" href="https://barconasystems.de/" rel="external noreferrer">Visit website</a><a class="project-website" href="https://thegreatwave21.github.io/barcona-systems/" rel="external noreferrer">Kenan’s project page</a></div></div>
           </details>
         </article>
         <article class="project" id="magnetic-carousel" aria-label="GYPT — Magnetic Carousel">
           <details class="project-info">
             <summary>
-              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 19a13 7 0 1 0 26 0 13 7 0 1 0-26 0Zm1 5c1 3 6 5 12 5s11-2 12-5m-8-13a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM9 19h2m4 0h2m4 0h2"/></svg>
+              <img class="project-thumb" src="./assets/magnetic-carousel-poster.jpg" alt="" width="640" height="626" loading="lazy">
               <span class="project-copy"><span class="project-title">GYPT — Magnetic Carousel</span><span class="project-description">Investigating magnetic motion at Phaenovum.</span></span>
               <span class="project-category">experimental physics</span>
               <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
             </summary>
             <div class="info-output"><p>A GYPT research project at Phaenovum exploring a steel ball above a rotating disc of alternating magnets. The experiment investigates why the ball can travel with or against the disc’s rotation, and how changing the setup affects its motion.</p>
-                <a class="info-source" href="https://iypt.org/iypt-2027-problems/" rel="external noreferrer">Problem 16 · Official description</a><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Research in progress</span></div></div>
+                <p class="project-built"><strong>Built so far:</strong> an OpenCV tracker for 240&nbsp;fps footage that measures the ball’s position, velocity and acceleration in both the lab frame and the rotating disc’s frame, plus CAD-designed magnet holders and bearing supports for the test rig.</p>
+                <p class="project-built"><strong>Measured so far:</strong> the ball does both. In one run it moved locked to the disc, at the same angular speed. In another it circled against the disc at about 30% of the disc’s angular speed.</p>
+                <figure class="project-clip"><video class="project-film" data-loop controls muted loop playsinline preload="none" poster="./assets/magnetic-carousel-poster.jpg" width="640" height="626" aria-label="Tracked run of the Magnetic Carousel, 12 seconds, no sound"><source src="./assets/magnetic-carousel.mp4" type="video/mp4"></video><figcaption>The run against the disc, filmed at 240&nbsp;fps and shown at half speed. Green marks the tracked ball, magenta the disc’s rotation.</figcaption></figure>
+                <a class="info-source" href="https://iypt.org/iypt-2027-problems/" rel="external noreferrer">Problem 16 · Official description</a><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Research in progress</span><span>Python, OpenCV, CAD</span></div></div>
           </details>
         </article>
         <article class="project" id="heronshield" aria-label="HeronShield">
@@ -119,58 +117,49 @@
               <span class="project-category">ai & automation</span>
               <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
             </summary>
-            <div class="info-output"><p>A camera monitors the pond while AI identifies approaching herons. When a heron is detected, the system activates a directed spray of water to deter it and help protect the fish.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Pond protection</span></div></div>
+            <div class="info-output"><p>A camera monitors the pond while AI identifies approaching herons. When a heron is detected, the system activates a directed spray of water to deter it and help protect the fish.</p></div>
           </details>
         </article>
         <article class="project" id="zeroxwaste" aria-label="ZeroXWaste">
           <details class="project-info">
             <summary>
-              <svg class="project-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h9v9H4zm15 0h9v9h-9zM4 19h9v9H4zm15 0h9v9h-9z"/></svg>
+              <img class="project-thumb" src="./assets/zeroxwaste-poster.jpg" alt="" width="960" height="540" loading="lazy">
               <span class="project-copy"><span class="project-title">ZeroXWaste</span><span class="project-description">Camera-based waste sorting. Four bins. One rotating plate.</span></span>
               <span class="project-category">robotics</span>
               <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
             </summary>
-            <div class="info-output"><p>A camera identifies waste placed on a sorting plate and assigns it to one of four categories: organic waste, lightweight packaging (Gelber Sack), residual waste or paper. The plate then turns towards the corresponding bin to guide the item into the right compartment.</p><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Waste sorting</span></div></div>
+            <div class="info-output"><p>A camera identifies waste placed on a sorting plate and assigns it to one of four categories: organic waste, lightweight packaging (Gelber Sack), residual waste or paper. The plate then turns towards the corresponding bin to guide the item into the right compartment.</p><figure class="project-clip"><video class="project-film" data-loop controls muted loop playsinline preload="none" poster="./assets/zeroxwaste-poster.jpg" width="960" height="540" aria-label="ZeroXWaste sorting plate in action, 7 seconds, no sound"><source src="./assets/zeroxwaste.mp4" type="video/mp4"></video><figcaption>The prototype sorting a carton, residual waste, paper and a banana peel.</figcaption></figure><div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Prototype built</span><span>Team project, RoboRAVE 2025</span></div></div>
+          </details>
+        </article>
+        <article class="project" id="play" aria-label="Neon Drift">
+          <details class="project-info">
+            <summary>
+              <img class="project-thumb" src="./assets/neon-drift-poster.jpg" alt="" width="960" height="602" loading="lazy">
+              <span class="project-copy"><span class="project-title">Neon Drift</span><span class="project-description">An endless browser game. Find the gap, keep your shields.</span></span>
+              <span class="project-category">game</span>
+              <svg class="icon project-toggle" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <div class="info-output"><p>Steer a ship through moving gates that get faster and narrower the longer you last. Clean passes build a combo, and slowing time gets you out of tight spots. It has four difficulties and works with mouse, keyboard or touch.</p>
+              <figure class="project-clip"><video class="project-film" data-loop controls muted loop playsinline preload="none" poster="./assets/neon-drift-poster.jpg" width="960" height="602" aria-label="Neon Drift gameplay, 10 seconds, no sound"><source src="./assets/neon-drift.mp4" type="video/mp4"></video><figcaption>Medium difficulty, steered by a script for this recording.</figcaption></figure>
+              <a class="button primary play-button" href="./play/neon-drift/" aria-label="Play Neon Drift"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z" fill="currentColor" stroke="none"/></svg> Play</a>
+              <div class="project-meta"><span><span class="status-dot" aria-hidden="true"></span>Playable</span><span>JavaScript, Canvas</span></div></div>
           </details>
         </article>
         </div>
       </section>
 
-      <section class="section event-panel" id="wrapped" aria-labelledby="wrapped-title">
-        <div class="event-copy">
-          <h2 id="wrapped-title">Codex Wrapped 2026</h2>
-          <p>CLI unlocks <time datetime="2026-12-20">December 20</time> at local midnight.</p>
-          <a href="https://github.com/numman-ali/codex-wrapped" rel="external noreferrer">View the CLI</a>
-        </div>
-        <div class="event-clock" role="timer" aria-label="Time until Codex Wrapped unlocks" hidden>
-          <div class="clock-unit" aria-hidden="true" data-unit="days"><span class="clock-number">00</span><span class="clock-label">Days</span></div>
-          <div class="clock-unit" aria-hidden="true" data-unit="hours"><span class="clock-number">00</span><span class="clock-label">Hours</span></div>
-          <div class="clock-unit" aria-hidden="true" data-unit="minutes"><span class="clock-number">00</span><span class="clock-label">Minutes</span></div>
-          <div class="clock-unit" aria-hidden="true" data-unit="seconds"><span class="clock-number">00</span><span class="clock-label">Seconds</span></div>
-        </div>
-        <p class="event-open" hidden>Codex Wrapped is available.</p>
-      </section>
-
       <section class="section about-section" id="about" aria-labelledby="about-title">
         <div class="section-heading"><h2 id="about-title">A little more about me</h2></div>
         <div class="about-layout">
-            <div class="about-story">
-              <div class="about-chapter"><h3>Why we started Barcona</h3>
-                <p>I co-founded <a href="https://barconasystems.de/" rel="external noreferrer">Barcona Systems</a> with <a href="https://thegreatwave21.github.io/" rel="external noreferrer">Kenan</a> to turn our shared interest in software and engineering into something practical. Barcona brings computer vision and automation to warehouse inventory, connecting what a camera sees with information people can use.</p>
-              </div>
-              <div class="about-chapter"><h3>What I enjoy about it</h3>
-                <p>I like working where code has a visible effect in the real world. With Barcona, that means bringing software, cameras, and engineering together, testing ideas, and improving them until the pieces work as a system.</p>
-                <p>Building it with Kenan makes that process even more interesting: sharing ideas, solving problems together, and learning as we go. That mix of curiosity, collaboration, and hands-on work is what draws me to projects like this.</p>
-              </div>
-            </div>
-            <aside class="about-links" aria-label="Barcona and co-founder links">
-
-              <a class="about-resource" href="https://barconasystems.de/" rel="external noreferrer"><span class="resource-label">Official website · Barcona Systems</span><span>barconasystems.de</span></a>
-              <a class="about-resource" href="https://thegreatwave21.github.io/barcona-systems/" rel="external noreferrer"><span class="resource-label">Project page · Kenan</span><span>thegreatwave21.github.io/barcona-systems</span></a>
-              <a class="about-resource" href="https://thegreatwave21.github.io/" rel="external noreferrer"><span class="resource-label">Co-founder · Kenan</span><span>TheGreatWave21</span></a>
-              <p class="about-footnote">Software + engineering.<br>From an idea to a working system.</p>
-            </aside>
+          <div class="about-chapter"><h3>What I do</h3>
+            <p>I like working where code has a visible effect in the real world: a camera that finds a barcode, a plate that turns to the right bin, a steel ball that does something I didn’t expect.</p>
+            <p>At Phaenovum I research the Magnetic Carousel for GYPT. I design and print parts of the rig, film the ball at 240&nbsp;fps, track it in Python and compare the measurements with theory.</p>
           </div>
+          <div class="about-chapter"><h3>Why we started Barcona</h3>
+            <p>I co-founded <a href="https://barconasystems.de/" rel="external noreferrer">Barcona Systems</a> with <a href="https://thegreatwave21.github.io/" rel="external noreferrer">Kenan</a> to turn our shared interest in software and engineering into something practical: connecting what a camera sees in a warehouse with information people can use.</p>
+            <p>Building it together means sharing ideas, solving problems as a team and testing until the pieces work as a system.</p>
+          </div>
+        </div>
       </section>
 
       <section class="section contact-section" id="contact" aria-labelledby="contact-title">
@@ -178,16 +167,19 @@
         <div class="contact-grid">
           <div class="contact-intro">
             <p>Have a question, an idea, or feedback on the site?</p>
-            <a class="contact-direct" href="https://github.com/Flipper-Black/Flipper-Black.github.io/issues/new" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg> Open a GitHub issue <svg class="icon external" aria-hidden="true"><use href="#icon-external"/></svg></a>
-            <a class="contact-direct" href="mailto:milchiger_vereidigt_5w@icloud.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email me</a>
+            <p>Your draft opens in your own email app or on GitHub. Nothing is sent from this page.</p>
+            <noscript>
+            <a class="contact-direct" href="https://github.com/Flipper-Black/Flipper-Black.github.io/issues/new" rel="external noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg><span><strong>Open a GitHub issue</strong><small>Public · bugs and ideas</small></span><svg class="icon external" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            <a class="contact-direct" href="mailto:milchiger_vereidigt_5w@icloud.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg><span><strong>Email me</strong><small>Private · straight to my inbox</small></span></a>
+            </noscript>
           </div>
-          <form class="composer" hidden>
+          <form class="composer" data-email="milchiger_vereidigt_5w@icloud.com" data-issues="https://github.com/Flipper-Black/Flipper-Black.github.io/issues/new" hidden>
             <fieldset class="channels">
               <legend class="sr-only">Contact method</legend>
-              <label><input type="radio" name="channel" value="issue" checked> <svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg> GitHub issue</label>
-              <label><input type="radio" name="channel" value="email"> <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email</label>
+              <label><input type="radio" name="channel" value="email" checked> <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email</label>
+              <label><input type="radio" name="channel" value="issue"> <svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg> GitHub issue</label>
             </fieldset>
-            <div class="status-line" id="contact-status" role="status">GitHub opens your draft for review. Published issues are public.</div>
+            <div class="status-line" id="contact-status" role="status">Review and send your draft in your email app.</div>
             <div class="composer-fields">
               <label id="category-field">Issue type
                 <select id="category" name="category"><option value="">General feedback</option><option value="Bug">Report a bug</option><option value="Suggestion">Suggest an improvement</option></select>
@@ -195,22 +187,15 @@
               <label>Subject <input type="text" name="subject" required maxlength="120" placeholder="A short summary" autocomplete="off"></label>
               <label class="message-field">Message <textarea name="message" rows="4" required maxlength="2400" placeholder="Tell me what’s on your mind"></textarea></label>
             </div>
-            <button type="submit" class="composer-submit" data-channel="issue">
-              <span class="submit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></span><span id="submit-label">Open GitHub draft</span>
-              <span class="gesture-hint" aria-hidden="true">Slide or click</span>
+            <button type="submit" class="composer-submit">
+              <span class="submit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-send"/></svg></span><span id="submit-label">Open email draft</span>
             </button>
           </form>
         </div>
       </section>
 
-      <section class="section arcade" id="play" aria-labelledby="arcade-title">
-        <h2 id="arcade-title">Neon <span>Drift</span></h2>
-        <a class="button primary play-button" href="./play/neon-drift/" aria-label="Play Neon Drift">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z" fill="currentColor" stroke="none"/></svg> Play
-        </a>
-      </section>
-
-      <footer class="footer"><span>Philipp Wirth <span class="footer-divider">/</span> Flipper-Black</span><a href="#welcome">Back to top</a></footer>
+      <footer class="footer"><span>Philipp Wirth <span class="footer-divider">/</span> Flipper-Black</span><a href="#welcome">Back to top</a>
+        <p class="privacy-note">Page views are counted with <a href="https://www.goatcounter.com/help/privacy" rel="external noreferrer">GoatCounter</a>. Your motion setting and game scores stay in your browser.</p></footer>
     </div>
   </main>
 </body>
