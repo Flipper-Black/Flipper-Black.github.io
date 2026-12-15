@@ -4,7 +4,7 @@
 
 A buildless GitHub Pages portfolio with five projects in computer vision, automation, robotics, experimental physics, and games, plus the founding story of Barcona Systems.
 
-- The hero uses the default Atmosphere and Horizon demo from React Bits’ Gradient ASCII, with its published static preview as the fallback. The horizon compresses into a multicolor dashed reading-progress bar on scroll. The Motion button remembers the visitor’s preference and the site honors reduced motion.
+- The hero uses the default Atmosphere and Horizon demo from React Bits’ Gradient ASCII, with its published static preview as the fallback. It runs as a fixed backdrop behind the whole page and dims on scroll so text stays readable. The Motion button remembers the visitor’s preference and the site honors reduced motion.
 - The on-demand menu branches into the five projects. Project details are native disclosures and work without JavaScript.
 - The Barcona Systems project plays the Barqona film (`assets/barqona-film.mp4`, H.264, loaded only on play). The other project clips are short silent loops that start when a project opens, unless motion is paused or reduced.
 - Neon Drift is a separate, buildless Endless edition with the fully upgraded Sovereign fixed as the ship. Pick one of four difficulties and steer with the mouse, arrow keys, or the touch pad.

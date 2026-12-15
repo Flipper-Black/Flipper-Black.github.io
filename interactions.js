@@ -5,8 +5,8 @@ const motionCaption = motionButton.querySelector('.motion-caption');
 const loops = document.querySelectorAll('video[data-loop]');
 const heroTools = document.querySelector('.hero-tools');
 const lattice = document.querySelector('.lattice');
-const visual = document.querySelector('.hero-visual');
-const hero = visual.parentElement;
+const visual = document.querySelector('.backdrop');
+const hero = document.querySelector('.hero');
 let gradient;
 let userPaused = false;
 
@@ -126,12 +126,8 @@ function updateNavigation() {
   const maxScroll = document.documentElement.scrollHeight - innerHeight;
   const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
   const headerHeight = header.offsetHeight;
-  const heroBounds = hero.getBoundingClientRect();
-  const heroTravel = Math.max(0, headerHeight - heroBounds.top);
-  const leaving = Math.min(1, heroTravel / Math.max(1, heroBounds.height));
-  const collapse = Math.max(0, (leaving - .48) / .52);
-  hero.style.setProperty('--horizon-rise', `${Math.min(heroTravel * .16, 104)}px`);
-  root.style.setProperty('--horizon-collapse', collapse);
+  // The backdrop runs at full strength in the hero, then dims and turns blue so text on top stays readable.
+  root.style.setProperty('--backdrop-dim', Math.min(1, scrollY / (hero.offsetHeight * .7)));
   root.style.setProperty('--page-scrolled', Number(progress > 0));
   root.style.setProperty('--read-progress', `${progress * 100}%`);
   const guide = headerHeight + Math.min(innerHeight * .25, 190);
